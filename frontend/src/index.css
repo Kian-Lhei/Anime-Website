@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-jp: "Noto Sans JP", "Inter", sans-serif;
+
+  --color-sp-bg: #080808;
+  --color-sp-bg-secondary: #111111;
+  --color-sp-card: #181818;
+  --color-sp-elevated: #222222;
+  --color-sp-text: #ffffff;
+  --color-sp-text-secondary: #b3b3b3;
+  --color-sp-text-muted: #777777;
+  --color-sp-border: #303030;
+  --color-sp-red: #d92332;
+  --color-sp-red-soft: #a91e2b;
+  --color-sp-highlight: #f5f5f5;
+}
+
+:root {
+  --sp-bg: #080808;
+  --sp-bg-secondary: #111111;
+  --sp-card: #181818;
+  --sp-elevated: #222222;
+  --sp-text: #ffffff;
+  --sp-text-secondary: #b3b3b3;
+  --sp-text-muted: #777777;
+  --sp-border: #303030;
+  --sp-red: #d92332;
+  --sp-red-soft: #a91e2b;
+  --sp-highlight: #f5f5f5;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--sp-bg);
+    color: var(--sp-text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--sp-bg);
+    color: var(--sp-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.75);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle Japanese minimalist geometric pattern & ink grain */
+.sp-koushi-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.sp-ink-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(8, 8, 8, 0.85) 100%
+  );
+}
+
+/* Hide native scrollbars for horizontal carousels while keeping scroll functionality */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom sleek scrollbar for vertical page & scroll areas */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2b2b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444444;
+}
+
+@keyframes sp-hero-zoom {
+  0% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes sp-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sp-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-hero-zoom {
+  animation: sp-hero-zoom 14s ease-out forwards;
+}
+
+.animate-fade-up {
+  animation: sp-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: sp-fade-in 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-zoom,
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
